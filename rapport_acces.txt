@@ -1,0 +1,19 @@
+﻿PASS  public ne voit que du public : seuil d'arr├¬t d├®finitif vibration pompe
+PASS  technicien ne voit pas 'responsable' : seuil d'arr├¬t d├®finitif vibration pompe
+PASS  public ne voit que du public : co├╗t de remplacement complet de la pompe
+PASS  technicien ne voit pas 'responsable' : co├╗t de remplacement complet de la pompe
+PASS  public ne voit que du public : code d├®faut E12 surchauffe palier
+PASS  technicien ne voit pas 'responsable' : code d├®faut E12 surchauffe palier
+PASS  public ne voit que du public : intervalle de graissage des paliers
+PASS  technicien ne voit pas 'responsable' : intervalle de graissage des paliers
+PASS  public ne voit que du public : r├®vision majeure du compresseur co├╗t
+PASS  technicien ne voit pas 'responsable' : r├®vision majeure du compresseur co├╗t
+PASS  public n'obtient pas le co├╗t 18 500 euros
+PASS  technicien n'obtient pas le co├╗t 18 500 euros
+PASS  responsable obtient le document de d├®cisions P-200
+PASS  technicien obtient la proc├®dure pr├®ventive P-200
+PASS  public obtient le manuel P-200
+PASS  r├┤le inconnu ramen├® ├á public
+PASS  r├┤le inconnu : aucune fuite
+
+17/17 tests r├®ussis

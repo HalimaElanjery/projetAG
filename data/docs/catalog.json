@@ -1,0 +1,50 @@
+[
+  {
+    "file": "manuel_pompe_p200.pdf",
+    "family": "pompe",
+    "access": "public",
+    "version": "1.0"
+  },
+  {
+    "file": "procedure_preventive_p200.pdf",
+    "family": "pompe",
+    "access": "technicien",
+    "version": "2.0"
+  },
+  {
+    "file": "depannage_p200.pdf",
+    "family": "pompe",
+    "access": "technicien",
+    "version": "1.3"
+  },
+  {
+    "file": "decisions_arret_p200.pdf",
+    "family": "pompe",
+    "access": "responsable",
+    "version": "1.0"
+  },
+  {
+    "file": "manuel_compresseur_c310.pdf",
+    "family": "compresseur",
+    "access": "public",
+    "version": "1.2"
+  },
+  {
+    "file": "procedure_preventive_c310.pdf",
+    "family": "compresseur",
+    "access": "technicien",
+    "version": "3.0"
+  },
+  {
+    "file": "depannage_c310.pdf",
+    "family": "compresseur",
+    "access": "technicien",
+    "version": "1.1"
+  },
+  {
+    "file": "decisions_arret_c310.pdf",
+    "family": "compresseur",
+    "access": "responsable",
+    "version": "1.0"
+  }
+]

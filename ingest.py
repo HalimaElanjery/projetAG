@@ -2,11 +2,13 @@
 
 Pipeline LlamaIndex : PyMuPDFReader (lecture) -> Document -> SentenceSplitter -> TextNode -> PGVectorStore.
 PyMuPDF sert à extraire les tableaux et les images.
-Usage : python ingest.py "data/monfichier.pdf"
+Chaque passage reçoit les métadonnées : type, page, source, access, version, family.
+
+Usage : python ingest.py "data/fichier.pdf" --access technicien --version 2.0 --family pompe
 Variable d'environnement : VLM_MODEL (défaut qwen2.5vl:3b), modèle qui décrit les figures.
 """
+import argparse
 import os
-import sys
 import json
 import hashlib
 import pymupdf as fitz
@@ -18,6 +20,7 @@ from llama_index.core.schema import TextNode
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.readers.file import PyMuPDFReader
 from common import DB, text_embed, text_store, clip_store, get_clip
+from roles import ROLES
 
 VLM_MODEL = os.getenv("VLM_MODEL", "qwen2.5vl:3b")
 CACHE = "data/descriptions.json"
@@ -30,8 +33,7 @@ def _hash(path):
 
 
 def _load_cache():
-    """Cache des descriptions, indexé par empreinte de l'image.
-    Les anciennes clés (chemins de fichiers) sont converties si le fichier existe."""
+    """Cache des descriptions, indexé par empreinte de l'image."""
     if not os.path.exists(CACHE):
         return {}
     with open(CACHE, encoding="utf-8") as f:
@@ -45,7 +47,7 @@ def _save_cache(cache):
 
 
 def describe_image(path, cache):
-    """Décrit une figure avec le VLM (résultat mis en cache pour ne pas refaire le calcul)."""
+    """Décrit une figure avec le VLM (résultat mis en cache)."""
     key = _hash(path)
     if key in cache:
         print(f"(cache) {path}")
@@ -62,7 +64,7 @@ def describe_image(path, cache):
 
 
 def delete_existing(src):
-    """Supprime les anciens passages du même PDF pour éviter les doublons."""
+    """Supprime les anciens passages du même document (même nom de fichier)."""
     conn = psycopg2.connect(**DB)
     conn.autocommit = True
     for table in ("data_text_chunks", "data_images_clip"):
@@ -74,7 +76,9 @@ def delete_existing(src):
     conn.close()
 
 
-def ingest(pdf_path):
+def ingest(pdf_path, access="public", version="1.0", family="general"):
+    if access not in ROLES:
+        raise ValueError(f"Niveau d'accès inconnu : {access} (attendu : {list(ROLES)})")
     psycopg2.connect(**DB).close()   # échoue tout de suite si la base est éteinte
     print("Connexion à la base OK")
 
@@ -83,6 +87,7 @@ def ingest(pdf_path):
     doc = fitz.open(pdf_path)
     src = os.path.basename(pdf_path)
     stem = os.path.splitext(src)[0]
+    base = {"source": src, "access": access, "version": version, "family": family}
     splitter = SentenceSplitter(chunk_size=512, chunk_overlap=64)
     text_nodes, img_nodes = [], []
 
@@ -92,10 +97,10 @@ def ingest(pdf_path):
     print(f"LlamaIndex : {len(li_docs)} pages lues")
 
     for pno, page in enumerate(doc, start=1):
-        # TEXTE : texte lu par LlamaIndex (secours : PyMuPDF) -> nœuds
+        # TEXTE
         txt = page_texts[pno - 1] if pno - 1 < len(page_texts) else page.get_text()
         if txt.strip():
-            d = Document(text=txt, metadata={"type": "text", "page": pno, "source": src})
+            d = Document(text=txt, metadata={"type": "text", "page": pno, **base})
             text_nodes.extend(splitter.get_nodes_from_documents([d]))
 
         # TABLEAUX : convertis en markdown (tolérant aux erreurs mémoire)
@@ -108,9 +113,9 @@ def ingest(pdf_path):
         for tab in tables:
             text_nodes.append(TextNode(
                 text=f"Tableau (page {pno}):\n{tab.to_markdown()}",
-                metadata={"type": "table", "page": pno, "source": src}))
+                metadata={"type": "table", "page": pno, **base}))
 
-        # IMAGES raster intégrées (les icônes de moins de 100 px sont ignorées)
+        # IMAGES raster intégrées (icônes < 100 px ignorées)
         paths = []
         for j, img in enumerate(page.get_images(full=True)):
             data = doc.extract_image(img[0])
@@ -130,17 +135,16 @@ def ingest(pdf_path):
         for p in paths:
             print(f"Description de {p} ...")
             desc = describe_image(p, cache)
-            meta = {"type": "image", "page": pno, "source": src, "path": p}
-            # (a) description textuelle, interrogeable avec BGE-M3
+            meta = {"type": "image", "page": pno, "path": p, **base}
             text_nodes.append(TextNode(text=f"Figure (page {pno}): {desc}", metadata=meta))
-            # (b) embedding CLIP de l'image
             vec = get_clip().encode(Image.open(p)).tolist()
             img_nodes.append(TextNode(text=desc, embedding=vec, metadata=dict(meta)))
 
-    # Protection : sans tableau détecté (ex. RAM saturée), on n'écrase pas la base existante
-    if not any(n.metadata.get("type") == "table" for n in text_nodes):
-        print("Aucun tableau détecté : insertion annulée pour ne pas appauvrir la base.")
+    if not text_nodes:
+        print("Aucun contenu extrait : insertion annulée.")
         return
+    if not any(n.metadata.get("type") == "table" for n in text_nodes):
+        print("Avertissement : aucun tableau détecté dans ce document.")
 
     total = len(text_nodes)
     for i, n in enumerate(text_nodes, 1):
@@ -152,8 +156,14 @@ def ingest(pdf_path):
     text_store.add(text_nodes)
     if img_nodes:
         clip_store.add(img_nodes)
-    print(f"{len(text_nodes)} noeuds texte/tableaux/figures, {len(img_nodes)} images CLIP")
+    print(f"{len(text_nodes)} noeuds (accès {access}, v{version}), {len(img_nodes)} images CLIP")
 
 
 if __name__ == "__main__":
-    ingest(sys.argv[1])
+    ap = argparse.ArgumentParser(description="Indexe un PDF dans PGVector")
+    ap.add_argument("pdf")
+    ap.add_argument("--access", default="public", choices=list(ROLES))
+    ap.add_argument("--version", default="1.0")
+    ap.add_argument("--family", default="general")
+    a = ap.parse_args()
+    ingest(a.pdf, a.access, a.version, a.family)
