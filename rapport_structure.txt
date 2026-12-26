@@ -1,0 +1,27 @@
+﻿PASS  faible sans citation est refus├®
+PASS  clarification sans question est refus├®e
+PASS  r├®ponse valide accept├®e
+PASS  ┬½ Peux-tu d├®tailler ? ┬╗ est vague
+PASS  question pr├®cise non vague
+PASS  ┬½ Explique le multi-head attention ┬╗ non vague
+PASS  sans historique : pr├®cision demand├®e, sans citation
+PASS  aucun r├®sultat : ├®lev├®e
+PASS  score >= seuil faible : faible
+PASS  score interm├®diaire : moyenne
+PASS  score bas : ├®lev├®e
+
+Seuils : faible >= 0.6, moyenne >= 0.45
+  score 0.718  pertinente : Quel est l'intervalle de graissage de la pompe P-200 ?
+PASS  incertitude non ├®lev├®e : Quel est l'intervalle de graissage de la pompe P-200 ?
+  score 0.667  pertinente : Quel score BLEU obtient le Transformer big sur EN-DE ?
+PASS  incertitude non ├®lev├®e : Quel score BLEU obtient le Transformer big sur EN-DE ?
+  score 0.325  hors sujet  : Quelle est la capitale de la France ?
+PASS  hors sujet : incertitude ├®lev├®e
+  familles des 4 premiers passages : ['compresseur', 'pompe', None, None]
+PASS  question sans ├®quipement : pr├®cision demand├®e
+PASS  question avec ├®quipement : pas de pr├®cision
+PASS  filtre famille : uniquement la pompe
+PASS  d├®tection : aucune famille
+PASS  d├®tection : les deux familles
+
+19/19 tests r├®ussis
