@@ -1,0 +1,542 @@
+[
+  {
+    "id": 101,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Combien de mètres cubes d'eau par heure la pompe centrifuge peut-elle faire circuler ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.8",
+      "testMain.pdf p.7"
+    ]
+  },
+  {
+    "id": 102,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "À quelle force l'eau est-elle poussée en sortie de la P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.8",
+      "testMain.pdf p.9"
+    ]
+  },
+  {
+    "id": 103,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Quelle énergie électrique le moteur de la pompe centrifuge consomme-t-il ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.8",
+      "testMain.pdf p.9"
+    ]
+  },
+  {
+    "id": 104,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Peut-on laisser la pompe tourner sans liquide à l'intérieur ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.9"
+    ]
+  },
+  {
+    "id": 105,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Dans quel ordre manœuvrer les vannes pour mettre la pompe en route ?",
+    "ndcg5": 0.6309297535714575,
+    "mrr10": 0.5,
+    "hit1": 0.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.7"
+    ]
+  },
+  {
+    "id": 106,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Comment mettre la pompe hors service en douceur ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.9"
+    ]
+  },
+  {
+    "id": 107,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Sur quelle partie de la pompe est indiquée son identification ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "testMain.pdf p.2",
+      "testMain.pdf p.9",
+      "testMain.pdf p.4"
+    ]
+  },
+  {
+    "id": 108,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Qui est autorisé à démonter l'enveloppe du moteur de la pompe ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.9"
+    ]
+  },
+  {
+    "id": 109,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Quel volume d'air l'atelier reçoit-il par minute grâce au C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "testMain.pdf p.8",
+      "manuel_compresseur_c310.pdf p.2",
+      "testMain.pdf p.7",
+      "manuel_pompe_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 110,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Quelle chaleur de l'air en sortie est considérée comme normale pour le C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "testMain.pdf p.8",
+      "manuel_pompe_p200.pdf p.1",
+      "testMain.pdf p.7"
+    ]
+  },
+  {
+    "id": 111,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Faut-il évacuer l'eau accumulée avant de lancer le compresseur ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "testMain.pdf p.9"
+    ]
+  },
+  {
+    "id": 112,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Dans quels cas appuyer sur le bouton rouge du compresseur ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "testMain.pdf p.9",
+      "testMain.pdf p.5"
+    ]
+  },
+  {
+    "id": 113,
+    "groupe": "difficile",
+    "role": "public",
+    "verifie": true,
+    "question": "Peut-on démonter le compresseur alors qu'il contient de l'air sous charge ?",
+    "ndcg5": 0.6309297535714575,
+    "mrr10": 0.5,
+    "hit1": 0.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "testMain.pdf p.9",
+      "manuel_pompe_p200.pdf p.2",
+      "testMain.pdf p.8"
+    ]
+  },
+  {
+    "id": 114,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Quel lubrifiant utiliser pour les roulements de la pompe P-200 et à quel rythme ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 115,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Combien de gouttes qui s'échappent de l'étanchéité tournante justifient son changement ?",
+    "ndcg5": 0.5,
+    "mrr10": 0.3333333333333333,
+    "hit1": 0.0,
+    "hit5": 1.0,
+    "classement": [
+      "testMain.pdf p.8",
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "testMain.pdf p.9",
+      "testMain.pdf p.1"
+    ]
+  },
+  {
+    "id": 116,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "À partir de quelle vitesse vibratoire faut-il examiner les roulements de la pompe ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_p200.pdf p.2",
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 117,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "La pompe fait un bruit de cailloux : que contrôler ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2",
+      "procedure_preventive_p200.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 118,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Le palier côté moteur de la pompe chauffe trop : combien de temps attendre avant de repartir ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "procedure_preventive_p200.pdf p.2",
+      "depannage_c310.pdf p.1"
+    ]
+  },
+  {
+    "id": 119,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "L'étanchéité de l'arbre de la pompe est défaillante : quel code s'affiche ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_p200.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "procedure_preventive_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 120,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "À quelle cadence change-t-on l'élément qui retient la poussière de l'air aspiré par le C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 121,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Tous les combien d'heures renouvelle-t-on le lubrifiant du compresseur ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_c310.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "depannage_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 122,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que nettoyer chaque semaine sur le compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 123,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Le compresseur s'arrête seul parce que l'air sort trop chaud : quel est le code ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 124,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Le compresseur n'atteint pas ses 8 bar : quelles pistes explorer ?",
+    "ndcg5": 0.6309297535714575,
+    "mrr10": 0.5,
+    "hit1": 0.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "depannage_p200.pdf p.1",
+      "testMain.pdf p.9"
+    ]
+  },
+  {
+    "id": 125,
+    "groupe": "difficile",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Le compresseur manque de pression d'huile : quel défaut est signalé ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 126,
+    "groupe": "difficile",
+    "role": "responsable",
+    "verifie": true,
+    "question": "À partir de quel niveau de secousses la pompe est-elle mise au rebut ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "depannage_c310.pdf p.1"
+    ]
+  },
+  {
+    "id": 127,
+    "groupe": "difficile",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Quel budget prévoir pour changer entièrement la pompe ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "decisions_arret_c310.pdf p.1"
+    ]
+  },
+  {
+    "id": 128,
+    "groupe": "difficile",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Au-delà de quel montant mon accord est-il requis pour une dépense sur la pompe ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 129,
+    "groupe": "difficile",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Après combien de surchauffes répétées le compresseur est-il immobilisé ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 130,
+    "groupe": "difficile",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Quel est le prix d'un grand entretien du compresseur ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "decisions_arret_p200.pdf p.1",
+      "depannage_c310.pdf p.1"
+    ]
+  }
+]

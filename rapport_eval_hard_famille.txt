@@ -1,0 +1,21 @@
+﻿
+Recherche sans reranker, filtre par famille : oui
+TOUTES                   n=30  nDCG@5=0.946  MRR@10=0.928  hit@1=0.867  hit@5=1.000
+groupe synthetique       n=0   nDCG@5=nan  MRR@10=nan  hit@1=nan  hit@5=nan
+groupe article           n=0   nDCG@5=nan  MRR@10=nan  hit@1=nan  hit@5=nan
+groupe difficile         n=30  nDCG@5=0.946  MRR@10=0.928  hit@1=0.867  hit@5=1.000
+r├┤le public              n=13  nDCG@5=0.943  MRR@10=0.923  hit@1=0.846  hit@5=1.000
+r├┤le technicien          n=12  nDCG@5=0.928  MRR@10=0.903  hit@1=0.833  hit@5=1.000
+r├┤le responsable         n=5   nDCG@5=1.000  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+
+Questions dont le 1er r├®sultat n'est pas pertinent : 4
+  #105 [public] Dans quel ordre man┼ôuvrer les vannes pour mettre la pompe en route ?
+      obtenu : ['manuel_pompe_p200.pdf p.2', 'manuel_pompe_p200.pdf p.1']
+  #113 [public] Peut-on d├®monter le compresseur alors qu'il contient de l'air sous charge ?
+      obtenu : ['manuel_compresseur_c310.pdf p.1', 'manuel_compresseur_c310.pdf p.2']
+  #115 [technicien] Combien de gouttes qui s'├®chappent de l'├®tanch├®it├® tournante justifient son changement ?
+      obtenu : ['testMain.pdf p.8', 'depannage_p200.pdf p.1', 'procedure_preventive_p200.pdf p.1']
+  #124 [technicien] Le compresseur n'atteint pas ses 8 bar : quelles pistes explorer ?
+      obtenu : ['manuel_compresseur_c310.pdf p.1', 'depannage_c310.pdf p.1', 'manuel_compresseur_c310.pdf p.2']
+
+D├®tail enregistr├® dans eval_hard_famille.json

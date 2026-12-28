@@ -1,0 +1,392 @@
+[
+    {
+        "id": 101,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Combien de mètres cubes d'eau par heure la pompe centrifuge peut-elle faire circuler ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 102,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "À quelle force l'eau est-elle poussée en sortie de la P-200 ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 103,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Quelle énergie électrique le moteur de la pompe centrifuge consomme-t-il ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 104,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Peut-on laisser la pompe tourner sans liquide à l'intérieur ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 105,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Dans quel ordre manœuvrer les vannes pour mettre la pompe en route ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 106,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Comment mettre la pompe hors service en douceur ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                2
+            ]
+        ]
+    },
+    {
+        "id": 107,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Sur quelle partie de la pompe est indiquée son identification ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                2
+            ]
+        ]
+    },
+    {
+        "id": 108,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Qui est autorisé à démonter l'enveloppe du moteur de la pompe ?",
+        "pertinents": [
+            [
+                "manuel_pompe_p200.pdf",
+                2
+            ]
+        ]
+    },
+    {
+        "id": 109,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Quel volume d'air l'atelier reçoit-il par minute grâce au C-310 ?",
+        "pertinents": [
+            [
+                "manuel_compresseur_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 110,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Quelle chaleur de l'air en sortie est considérée comme normale pour le C-310 ?",
+        "pertinents": [
+            [
+                "manuel_compresseur_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 111,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Faut-il évacuer l'eau accumulée avant de lancer le compresseur ?",
+        "pertinents": [
+            [
+                "manuel_compresseur_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 112,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Dans quels cas appuyer sur le bouton rouge du compresseur ?",
+        "pertinents": [
+            [
+                "manuel_compresseur_c310.pdf",
+                2
+            ]
+        ]
+    },
+    {
+        "id": 113,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "public",
+        "question": "Peut-on démonter le compresseur alors qu'il contient de l'air sous charge ?",
+        "pertinents": [
+            [
+                "manuel_compresseur_c310.pdf",
+                2
+            ]
+        ]
+    },
+    {
+        "id": 114,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Quel lubrifiant utiliser pour les roulements de la pompe P-200 et à quel rythme ?",
+        "pertinents": [
+            [
+                "procedure_preventive_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 115,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Combien de gouttes qui s'échappent de l'étanchéité tournante justifient son changement ?",
+        "pertinents": [
+            [
+                "procedure_preventive_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 116,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "À partir de quelle vitesse vibratoire faut-il examiner les roulements de la pompe ?",
+        "pertinents": [
+            [
+                "procedure_preventive_p200.pdf",
+                2
+            ]
+        ]
+    },
+    {
+        "id": 117,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "La pompe fait un bruit de cailloux : que contrôler ?",
+        "pertinents": [
+            [
+                "depannage_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 118,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Le palier côté moteur de la pompe chauffe trop : combien de temps attendre avant de repartir ?",
+        "pertinents": [
+            [
+                "depannage_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 119,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "L'étanchéité de l'arbre de la pompe est défaillante : quel code s'affiche ?",
+        "pertinents": [
+            [
+                "depannage_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 120,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "À quelle cadence change-t-on l'élément qui retient la poussière de l'air aspiré par le C-310 ?",
+        "pertinents": [
+            [
+                "procedure_preventive_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 121,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Tous les combien d'heures renouvelle-t-on le lubrifiant du compresseur ?",
+        "pertinents": [
+            [
+                "procedure_preventive_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 122,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Que nettoyer chaque semaine sur le compresseur C-310 ?",
+        "pertinents": [
+            [
+                "procedure_preventive_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 123,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Le compresseur s'arrête seul parce que l'air sort trop chaud : quel est le code ?",
+        "pertinents": [
+            [
+                "depannage_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 124,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Le compresseur n'atteint pas ses 8 bar : quelles pistes explorer ?",
+        "pertinents": [
+            [
+                "depannage_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 125,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "technicien",
+        "question": "Le compresseur manque de pression d'huile : quel défaut est signalé ?",
+        "pertinents": [
+            [
+                "depannage_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 126,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "responsable",
+        "question": "À partir de quel niveau de secousses la pompe est-elle mise au rebut ?",
+        "pertinents": [
+            [
+                "decisions_arret_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 127,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "responsable",
+        "question": "Quel budget prévoir pour changer entièrement la pompe ?",
+        "pertinents": [
+            [
+                "decisions_arret_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 128,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "responsable",
+        "question": "Au-delà de quel montant mon accord est-il requis pour une dépense sur la pompe ?",
+        "pertinents": [
+            [
+                "decisions_arret_p200.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 129,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "responsable",
+        "question": "Après combien de surchauffes répétées le compresseur est-il immobilisé ?",
+        "pertinents": [
+            [
+                "decisions_arret_c310.pdf",
+                1
+            ]
+        ]
+    },
+    {
+        "id": 130,
+        "groupe": "difficile",
+        "verifie": true,
+        "role": "responsable",
+        "question": "Quel est le prix d'un grand entretien du compresseur ?",
+        "pertinents": [
+            [
+                "decisions_arret_c310.pdf",
+                1
+            ]
+        ]
+    }
+]
