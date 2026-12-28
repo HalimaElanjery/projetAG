@@ -1,0 +1,25 @@
+﻿
+Recherche avec reranker (cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) ; jeu : eval_set_hard.json ; filtre par famille : oui
+TOUTES                   n=30  nDCG@5=0.884  MRR@10=0.860  hit@1=0.767  hit@5=0.967
+groupe difficile         n=30  nDCG@5=0.884  MRR@10=0.860  hit@1=0.767  hit@5=0.967
+r├┤le public              n=13  nDCG@5=0.915  MRR@10=0.885  hit@1=0.769  hit@5=1.000
+r├┤le technicien          n=12  nDCG@5=0.803  MRR@10=0.776  hit@1=0.667  hit@5=0.917
+r├┤le responsable         n=5   nDCG@5=1.000  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+
+Questions dont le 1er r├®sultat n'est pas pertinent : 7
+  #104 [public] Peut-on laisser la pompe tourner sans liquide ├á l'int├®rieur ?
+      obtenu : ['manuel_pompe_p200.pdf p.2', 'manuel_pompe_p200.pdf p.1']
+  #105 [public] Dans quel ordre man┼ôuvrer les vannes pour mettre la pompe en route ?
+      obtenu : ['manuel_pompe_p200.pdf p.2', 'manuel_pompe_p200.pdf p.1']
+  #113 [public] Peut-on d├®monter le compresseur alors qu'il contient de l'air sous charge ?
+      obtenu : ['manuel_compresseur_c310.pdf p.1', 'manuel_compresseur_c310.pdf p.2']
+  #114 [technicien] Quel lubrifiant utiliser pour les roulements de la pompe P-200 et ├á quel rythme ?
+      obtenu : ['procedure_preventive_p200.pdf p.2', 'procedure_preventive_p200.pdf p.1', 'manuel_pompe_p200.pdf p.1']
+  #115 [technicien] Combien de gouttes qui s'├®chappent de l'├®tanch├®it├® tournante justifient son changement ?
+      obtenu : ['testMain.pdf p.7', 'testMain.pdf p.2', 'testMain.pdf p.9']
+  #117 [technicien] La pompe fait un bruit de cailloux : que contr├┤ler ?
+      obtenu : ['procedure_preventive_p200.pdf p.2', 'procedure_preventive_p200.pdf p.1', 'depannage_p200.pdf p.1']
+  #124 [technicien] Le compresseur n'atteint pas ses 8 bar : quelles pistes explorer ?
+      obtenu : ['manuel_compresseur_c310.pdf p.1', 'manuel_compresseur_c310.pdf p.2', 'depannage_c310.pdf p.1']
+
+D├®tail enregistr├® dans eval_hard_rerank.json

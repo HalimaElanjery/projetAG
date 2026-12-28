@@ -1,0 +1,14 @@
+﻿
+Recherche avec reranker (cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) ; jeu : eval_set.json ; filtre par famille : oui
+TOUTES                   n=35  nDCG@5=0.989  MRR@10=0.986  hit@1=0.971  hit@5=1.000
+groupe article           n=4   nDCG@5=1.000  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+groupe synthetique       n=31  nDCG@5=0.988  MRR@10=0.984  hit@1=0.968  hit@5=1.000
+r├┤le public              n=15  nDCG@5=1.000  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+r├┤le technicien          n=15  nDCG@5=0.975  MRR@10=0.967  hit@1=0.933  hit@5=1.000
+r├┤le responsable         n=5   nDCG@5=1.000  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+
+Questions dont le 1er r├®sultat n'est pas pertinent : 1
+  #25 [technicien] Que faut-il consigner dans l'historique apr├¿s une intervention sur le compresseur C-310 ?
+      obtenu : ['manuel_compresseur_c310.pdf p.2', 'procedure_preventive_c310.pdf p.2', 'procedure_preventive_c310.pdf p.1']
+
+D├®tail enregistr├® dans eval_rerank.json
