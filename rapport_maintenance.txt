@@ -1,0 +1,33 @@
+﻿PASS  visiteur refus├® (historique)
+PASS  visiteur refus├® (tickets)
+PASS  utilisateur inconnu refus├®
+PASS  ├®quipement inconnu refus├®
+PASS  technicien lit l'historique P-200
+PASS  technicien lit les tickets ouverts P-200
+PASS  cr├®ation sans jeton refus├®e
+PASS  jeton falsifi├® refus├®
+PASS  aucun ticket cr├®├® sans jeton valide
+PASS  technicien obtient un jeton
+PASS  signature alt├®r├®e refus├®e
+PASS  corps du jeton alt├®r├® refus├®
+PASS  titre modifi├® refus├®
+PASS  description modifi├®e d'un espace refus├®e
+PASS  ├®quipement modifi├® refus├®
+PASS  jeton d'alice refus├® pour bob
+PASS  aucun ticket cr├®├® par les tentatives refus├®es
+PASS  cr├®ation avec jeton valide
+PASS  un ticket de plus
+PASS  rejeu du m├¬me jeton : m├¬me ticket, doublon signal├®
+PASS  nouvelle approbation, m├¬me contenu : pas de doublon
+PASS  toujours un seul ticket de plus
+PASS  ticket visible parmi les tickets ouverts
+PASS  jeton expir├® refus├®
+PASS  visiteur ne peut pas obtenir de jeton
+PASS  visiteur ne peut pas cr├®er de ticket
+PASS  titre vide refus├®
+PASS  description trop longue refus├®e
+PASS  le journal ne contient pas le contenu des tickets
+PASS  le journal enregistre les refus
+PASS  limite d'appels respect├®e
+
+31/31 tests r├®ussis

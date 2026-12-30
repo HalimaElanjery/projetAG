@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .env
 *.code-workspace
+
+data/.maint_secret
+data/maintenance.db

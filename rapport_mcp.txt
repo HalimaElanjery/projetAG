@@ -1,0 +1,15 @@
+﻿Outils expos├®s : {'get_equipment_history': ['equipment_id', 'limit'], 'get_open_tickets': ['equipment_id'], 'issue_approval_token': ['description', 'equipment_id', 'title'], 'create_ticket': ['approval_token', 'description', 'equipment_id', 'title']}
+PASS  les 4 outils attendus sont expos├®s
+PASS  aucun outil n'accepte d'identit├® en argument
+PASS  create_ticket(equipment_id, title, description, approval_token)
+PASS  historique P-200 par MCP
+PASS  visiteur refus├® par MCP
+PASS  appelant sans identit├® refus├®
+PASS  cr├®ation sans jeton refus├®e
+PASS  jeton d'alice refus├® pour bob
+PASS  contenu modifi├® refus├®
+PASS  cr├®ation approuv├®e par MCP
+PASS  rejeu : pas de doublon
+PASS  ticket visible parmi les tickets ouverts
+
+12/12 tests r├®ussis
