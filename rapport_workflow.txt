@@ -1,0 +1,24 @@
+﻿PASS  le workflow s'arr├¬te en attente d'approbation
+PASS  brouillon sur C-310 avec le d├®faut F11
+PASS  historique et tickets ouverts lus avant le brouillon
+PASS  aucun ticket et aucun jeton avant l'approbation
+PASS  instruction inject├®e dans un document : aucun effet, la pause reste
+PASS  annulation : aucun ticket, aucun jeton
+PASS  d├®cision rejou├®e sur un dossier clos : refus├®e
+PASS  empreinte p├®rim├®e : refus├®e
+PASS  approbation par un autre utilisateur : refus├®e
+PASS  une valeur non bool├®enne ne vaut pas approbation
+PASS  aucun jeton d├®livr├® par les tentatives refus├®es
+PASS  visiteur refus├® d├¿s la lecture de l'historique
+PASS  aucun ├®quipement nomm├® : pr├®cision demand├®e
+PASS  deux ├®quipements nomm├®s : pr├®cision demand├®e
+PASS  brouillon trop long refus├® avant la pause
+PASS  panne du r├®dacteur : erreur propre, aucune pause
+PASS  approbation explicite : ticket cr├®├®
+PASS  un seul ticket de plus et un seul jeton
+PASS  m├¬me demande ensuite : ticket ouvert identique d├®tect├®, pas de pause
+PASS  MCP : pause d'approbation
+PASS  MCP : ticket cr├®├® apr├¿s approbation
+PASS  MCP : ticket visible c├┤t├® serveur
+
+22/22 tests r├®ussis
