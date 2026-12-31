@@ -1,4 +1,4 @@
-"""Interface Streamlit : rôles, réponses structurées (citations, incertitude, précisions), figures."""
+"""Interface Streamlit : questions documentaires (rôles, citations, incertitude) et tickets avec approbation humaine."""
 import html
 import os
 import streamlit as st
@@ -43,11 +43,18 @@ EXAMPLES = [
     "Explique le multi-head attention",
 ]
 UNC_LABEL = {"faible": "faible", "moyenne": "moyenne", "elevee": "élevée"}
+ROLE_TO_USER = {"public": "visiteur", "technicien": "alice", "responsable": "bob"}   # identités de démonstration
 
-if "hist" not in st.session_state:
-    st.session_state.hist = []
-if "pending" not in st.session_state:
-    st.session_state.pending = None
+for key, default in [("hist", []), ("pending", None), ("ticket_view", None), ("ticket_msg", None)]:
+    if key not in st.session_state:
+        st.session_state[key] = default
+
+
+@st.cache_resource
+def get_workflow():
+    """Une seule instance par processus : elle garde les dossiers en attente d'approbation."""
+    from workflow import TicketWorkflow, default_retriever
+    return TicketWorkflow(retriever=default_retriever)
 
 
 @st.cache_data(ttl=20)
@@ -69,7 +76,7 @@ def db_stats():
 # ---------- Barre latérale ----------
 with st.sidebar:
     st.markdown("### 📄 RAG multimodal")
-    st.caption("Texte • Tableaux • Figures")
+    st.caption("Texte • Tableaux • Figures • Tickets")
 
     stats = db_stats()
     if stats:
@@ -81,9 +88,13 @@ with st.sidebar:
         st.error("Base injoignable : lance `docker compose up -d`")
 
     role = st.selectbox("Rôle de l'utilisateur (démo)", ["public", "technicien", "responsable"])
+    user_id = ROLE_TO_USER[role]
+    st.caption(f"Identité de démonstration : **{user_id}**")
     if st.session_state.get("role") != role:
         st.session_state.role = role
-        st.session_state.hist = []   # évite qu'une réponse d'un rôle serve de contexte à un autre
+        st.session_state.hist = []            # une réponse d'un rôle ne sert pas de contexte à un autre
+        st.session_state.ticket_view = None   # un dossier en attente n'appartient qu'à son identité
+        st.session_state.ticket_msg = None
 
     st.divider()
     st.markdown("**Indexer un PDF**")
@@ -120,7 +131,7 @@ with st.sidebar:
 st.markdown("""
 <div class="hero">
   <h1>Assistant documentaire multimodal</h1>
-  <p>Réponses sourcées (document, version, page), niveau d'incertitude, demandes de précision, accès par rôle.</p>
+  <p>Réponses sourcées, niveau d'incertitude, accès par rôle, tickets de maintenance soumis à approbation humaine.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -153,19 +164,83 @@ def show(m):
                     col.image(img, caption=os.path.basename(img), use_container_width=True)
 
 
-if not st.session_state.hist:
-    st.info("👈 Cliquez sur une question d'exemple, ou écrivez la vôtre ci-dessous.")
+tab_q, tab_t = st.tabs(["💬 Questions", "🎫 Ticket de maintenance"])
 
-for m in st.session_state.hist:
-    show(m)
+# ---------- Onglet Questions ----------
+with tab_q:
+    if not st.session_state.hist:
+        st.info("👈 Cliquez sur une question d'exemple, ou écrivez la vôtre ci-dessous.")
+    for m in st.session_state.hist:
+        show(m)
 
+# ---------- Onglet Ticket ----------
+with tab_t:
+    st.markdown("Décrivez le problème en nommant **un seul équipement** (pompe P-200 ou compresseur C-310). "
+                "L'assistant consulte l'historique, prépare un brouillon, puis **attend votre décision**. "
+                "Aucun ticket n'est créé sans votre approbation.")
+    view = st.session_state.ticket_view
+
+    if view is None or not view.get("paused"):
+        if st.session_state.ticket_msg:
+            level, text = st.session_state.ticket_msg
+            getattr(st, level)(text)
+        req = st.text_area("Demande", placeholder="Ex. : Le compresseur C-310 a eu deux défauts F11, prépare un ticket.",
+                           key="ticket_request")
+        if st.button("Préparer un brouillon de ticket", type="primary"):
+            if len(req.strip()) < 5:
+                st.warning("Décrivez le problème en quelques mots.")
+            else:
+                with st.spinner("Consultation de l'historique (MCP) et préparation du brouillon..."):
+                    try:
+                        v = get_workflow().start(user_id, req.strip())
+                    except Exception as e:
+                        v = {"paused": False, "status": "error", "message": f"Erreur : {e}"}
+                if v["paused"]:
+                    st.session_state.ticket_view = v
+                    st.session_state.ticket_msg = None
+                else:
+                    kind = "warning" if v["status"] in ("clarification", "duplicate_open") else "error"
+                    st.session_state.ticket_msg = (kind, v.get("message") or "Demande non traitée.")
+                st.rerun()
+    else:
+        d = view["draft"]
+        st.warning("⏳ **Approbation requise.** Vérifiez le brouillon exact ci-dessous : il sera créé tel quel.")
+        st.markdown(f"**Équipement :** `{d['equipment_id']}`  \n**Titre :** {html.escape(d['title'])}")
+        st.markdown("**Description :**")
+        st.code(d["description"], language="text")
+        st.caption(f"Empreinte du contenu : `{view['content_hash'][:16]}…` · Demandé par : {user_id}")
+        with st.expander("Interventions consultées via MCP"):
+            for h in view["history"]:
+                st.markdown(f"- {h['date']} ({h['type']}) : {h['summary']}")
+            if view["open_tickets"]:
+                st.markdown("**Tickets déjà ouverts :** " + ", ".join(f"n°{t['id']}" for t in view["open_tickets"]))
+        with st.expander("Références documentaires (texte non interprété)"):
+            for doc in view["docs"]:
+                st.markdown(f"**{html.escape(doc['ref'])}**")
+                st.code(doc["text"], language="text")
+        c_ok, c_no = st.columns(2)
+        if c_ok.button("✅ Approuver et créer le ticket", type="primary", use_container_width=True):
+            with st.spinner("Création du ticket..."):
+                res = get_workflow().decide(view["thread_id"], True, user_id, view["content_hash"])
+            st.session_state.ticket_view = None
+            if res["status"] == "created":
+                st.session_state.ticket_msg = ("success", res["message"])
+            else:
+                st.session_state.ticket_msg = ("error", res.get("message") or "Création refusée.")
+            st.rerun()
+        if c_no.button("❌ Annuler", use_container_width=True):
+            res = get_workflow().decide(view["thread_id"], False, user_id, view["content_hash"])
+            st.session_state.ticket_view = None
+            st.session_state.ticket_msg = ("info", res.get("message") or "Création annulée : aucun ticket créé.")
+            st.rerun()
+
+# ---------- Saisie des questions (hors onglets) ----------
 q = st.chat_input("Votre question sur les documents...")
 if not q and st.session_state.pending:
     q, st.session_state.pending = st.session_state.pending, None
 
 if q:
     user_msg = {"role": "user", "content": q}
-    show(user_msg)
     with st.spinner("Recherche et génération en cours (environ 1 minute)..."):
         try:
             r = ask_full(q, st.session_state.hist, role)
@@ -175,5 +250,5 @@ if q:
         except Exception as e:
             bot_msg = {"role": "assistant", "content": f"Erreur : {e}", "citations": [],
                        "uncertainty": None, "clarification_needed": False, "images": [], "mode": ""}
-    show(bot_msg)
     st.session_state.hist += [user_msg, bot_msg]
+    st.rerun()
