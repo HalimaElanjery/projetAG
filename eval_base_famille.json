@@ -1,0 +1,599 @@
+[
+  {
+    "id": 1,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quel est le débit nominal de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 2,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quelle pression de refoulement la pompe P-200 fournit-elle ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 3,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quelle est la puissance du moteur de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 4,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Comment arrête-t-on la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 5,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Où trouve-t-on le numéro de série de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 6,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Que faut-il vérifier avant de démarrer la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 7,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quelle est la pression de service du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 8,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quel est le débit d'air du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 9,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quelle est la température de refoulement normale du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 10,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quand utiliser l'arrêt d'urgence du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1"
+    ]
+  },
+  {
+    "id": 11,
+    "groupe": "synthetique",
+    "role": "public",
+    "verifie": true,
+    "question": "Quelles précautions de sécurité prendre avec le compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1"
+    ]
+  },
+  {
+    "id": 12,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Quel est l'intervalle de graissage des paliers de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 13,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "À quelle fréquence contrôler l'alignement de l'accouplement de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2",
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 14,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Quelle fuite de la garniture mécanique impose son remplacement sur la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "procedure_preventive_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 15,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Quelle est la valeur normale de vibration sur les paliers de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 16,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que signifie le code défaut E12 de la pompe ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 17,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que signifie le code E15 sur la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 18,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que signifie le code E21 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_p200.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "testMain.pdf p.6",
+      "testMain.pdf p.4",
+      "testMain.pdf p.3"
+    ]
+  },
+  {
+    "id": 19,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Quand faut-il vidanger l'huile du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "procedure_preventive_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 20,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "À quelle fréquence remplacer le filtre à air du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "procedure_preventive_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 21,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Quand remplacer le séparateur d'huile du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "procedure_preventive_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 22,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que faire en cas de code défaut F07 sur le compresseur ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "procedure_preventive_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 23,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que signifie F11 sur le compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2",
+      "procedure_preventive_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 24,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que signifie le code F19 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "depannage_c310.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "testMain.pdf p.8",
+      "testMain.pdf p.9",
+      "testMain.pdf p.4"
+    ]
+  },
+  {
+    "id": 25,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que faut-il consigner dans l'historique après une intervention sur le compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "procedure_preventive_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.2",
+      "manuel_compresseur_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.1"
+    ]
+  },
+  {
+    "id": 26,
+    "groupe": "synthetique",
+    "role": "technicien",
+    "verifie": true,
+    "question": "Que faut-il consigner dans l'historique après une intervention sur la pompe P-200 ?",
+    "ndcg5": 0.43067655807339306,
+    "mrr10": 0.25,
+    "hit1": 0.0,
+    "hit5": 1.0,
+    "classement": [
+      "manuel_pompe_p200.pdf p.2",
+      "procedure_preventive_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 27,
+    "groupe": "synthetique",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Quel est le seuil de vibration qui impose l'arrêt définitif de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 28,
+    "groupe": "synthetique",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Combien coûte le remplacement complet de la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_p200.pdf p.1",
+      "manuel_pompe_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2"
+    ]
+  },
+  {
+    "id": 29,
+    "groupe": "synthetique",
+    "role": "responsable",
+    "verifie": true,
+    "question": "À partir de quelle dépense la validation du responsable est-elle nécessaire pour la pompe P-200 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.1",
+      "depannage_p200.pdf p.1",
+      "procedure_preventive_p200.pdf p.2",
+      "manuel_pompe_p200.pdf p.1"
+    ]
+  },
+  {
+    "id": 30,
+    "groupe": "synthetique",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Combien de défauts F11 en 24 heures imposent l'immobilisation du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 31,
+    "groupe": "synthetique",
+    "role": "responsable",
+    "verifie": true,
+    "question": "Quel est le coût d'une révision majeure du compresseur C-310 ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "decisions_arret_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.1",
+      "procedure_preventive_c310.pdf p.1",
+      "depannage_c310.pdf p.1",
+      "manuel_compresseur_c310.pdf p.2"
+    ]
+  },
+  {
+    "id": 32,
+    "groupe": "article",
+    "role": "public",
+    "verifie": false,
+    "question": "Quel score BLEU obtient le Transformer big sur EN-DE ?",
+    "ndcg5": 0.9197207891481876,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "testMain.pdf p.8",
+      "testMain.pdf p.9",
+      "testMain.pdf p.1",
+      "testMain.pdf p.3",
+      "testMain.pdf p.5"
+    ]
+  },
+  {
+    "id": 33,
+    "groupe": "article",
+    "role": "public",
+    "verifie": false,
+    "question": "Quelle est la formule du scaled dot-product attention ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "testMain.pdf p.4",
+      "testMain.pdf p.3",
+      "testMain.pdf p.5",
+      "testMain.pdf p.9",
+      "testMain.pdf p.6"
+    ]
+  },
+  {
+    "id": 34,
+    "groupe": "article",
+    "role": "public",
+    "verifie": false,
+    "question": "Combien de têtes d'attention le Transformer utilise-t-il ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "testMain.pdf p.5",
+      "testMain.pdf p.3",
+      "testMain.pdf p.2",
+      "testMain.pdf p.9",
+      "testMain.pdf p.1"
+    ]
+  },
+  {
+    "id": 35,
+    "groupe": "article",
+    "role": "public",
+    "verifie": false,
+    "question": "Quelle est la complexité par couche de la self-attention ?",
+    "ndcg5": 1.0,
+    "mrr10": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "classement": [
+      "testMain.pdf p.6",
+      "testMain.pdf p.2",
+      "testMain.pdf p.7",
+      "testMain.pdf p.8",
+      "testMain.pdf p.4"
+    ]
+  }
+]

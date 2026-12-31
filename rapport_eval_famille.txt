@@ -1,0 +1,14 @@
+﻿
+Recherche sans reranker, filtre par famille : oui
+TOUTES                   n=35  nDCG@5=0.981  MRR@10=0.979  hit@1=0.971  hit@5=1.000
+groupe synthetique       n=31  nDCG@5=0.982  MRR@10=0.976  hit@1=0.968  hit@5=1.000
+groupe article           n=4   nDCG@5=0.980  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+r├┤le public              n=15  nDCG@5=0.995  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+r├┤le technicien          n=15  nDCG@5=0.962  MRR@10=0.950  hit@1=0.933  hit@5=1.000
+r├┤le responsable         n=5   nDCG@5=1.000  MRR@10=1.000  hit@1=1.000  hit@5=1.000
+
+Questions dont le 1er r├®sultat n'est pas pertinent : 1
+  #26 [technicien] Que faut-il consigner dans l'historique apr├¿s une intervention sur la pompe P-200 ?
+      obtenu : ['manuel_pompe_p200.pdf p.2', 'procedure_preventive_p200.pdf p.1', 'depannage_p200.pdf p.1']
+
+D├®tail enregistr├® dans eval_base_famille.json

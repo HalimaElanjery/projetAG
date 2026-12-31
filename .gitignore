@@ -6,3 +6,5 @@ __pycache__/
 
 data/.maint_secret
 data/maintenance.db
+
+requirements_avant_mcp.txt
