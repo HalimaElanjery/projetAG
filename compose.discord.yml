@@ -1,0 +1,52 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PGHOST: ${PGHOST:?Configurer PostgreSQL autorisé}
+      PGPORT: ${PGPORT:-5432}
+      PGUSER: ${PGUSER:?Configurer PGUSER}
+      PGPASSWORD: ${PGPASSWORD:?Configurer PGPASSWORD}
+      PGDATABASE: ${PGDATABASE:?Configurer PGDATABASE}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LLM_MODEL:-llama3.2:3b}
+      VLM_MODEL: ${VLM_MODEL:-qwen3-vl:2b-instruct}
+      MAINTIDOC_MODEL_CACHE: /models
+      MAINTIDOC_DB_READONLY: "1"
+      PGOPTIONS: "-c default_transaction_read_only=on"
+      MAINT_IDENTITY_PROVIDER: configured
+      MAINT_API_TOKENS: ${MAINT_API_TOKENS:?Configurer les jetons applicatifs}
+      MAINT_IDENTITIES_JSON: ${MAINT_IDENTITIES_JSON:?Configurer les identités}
+      MAINTIDOC_SECRET: ${MAINTIDOC_SECRET:?Configurer le secret de signature}
+      MAINT_DB_PATH: /state/maintenance.db
+      MAINT_WORKFLOW_DB_PATH: /state/workflow.sqlite
+      MAINT_BACKEND: simulated
+    volumes:
+      - "${MAINTIDOC_MODEL_CACHE_HOST:?Indiquer le cache local}:/models:ro"
+      - ./data:/app/data:ro
+      - messaging_state:/state
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 90s
+  discord:
+    build:
+      context: .
+      dockerfile: Dockerfile.discord
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      MAINTIDOC_API_URL: http://api:8000
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:?Configurer le jeton Discord}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:?Configurer le serveur Discord}
+      DISCORD_ACCOUNT_MAP: ${DISCORD_ACCOUNT_MAP:?Configurer les associations}
+volumes:
+  messaging_state:

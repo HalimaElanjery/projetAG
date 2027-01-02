@@ -1,0 +1,11 @@
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+COPY requirements.txt .
+RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
+    && grep -v '^pywin32==' requirements.txt > /tmp/requirements-linux.txt \
+    && pip install --no-cache-dir -r /tmp/requirements-linux.txt
+COPY *.py ./
+RUN mkdir -p /state && chown 65534:65534 /state
+USER 65534:65534
+CMD ["python", "-B", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,11 @@
+venv/
+.git/
+.env*
+__pycache__/
+*.pyc
+data/
+staging_l2/
+*.sqlite*
+*.db
+*.secret
+*.log
