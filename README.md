@@ -1,5 +1,36 @@
 # MAINTiDOC
 
+Assistant documentaire multimodal et agentique pour les techniciens de maintenance.
+
+## Réalisations des quatre étapes
+
+| Étape | Réalisations | Limites et preuves |
+|---|---|---|
+| 1 — RAG documentaire | Extraction PDF, OCR local, métadonnées, BGE-M3, recherche PGVector, API FastAPI et interface Streamlit. Réponses sourcées sur P-200 et C-310, abstention testée. | PGVector remplace Qdrant demandé dans la feuille de route. Droits historiques et OCR industriel à compléter. [Rapport étape 1](RAPPORT_FINAL_ETAPES_1_2.md) |
+| 2 — Multimodalité et fine-tuning | Extraction de figures, CLIP, fusion RRF, reranking, VLM Qwen3-VL, sorties Pydantic et parcours photo. Génération de 800 exercices extractifs et adaptation expérimentale du reranker sur 44 pseudo-labels. | 800 exercices issus de 9 PDF, dont 723 du même manuel. Aucune validation métier. Comparaison expérimentale disponible, sans gain mesuré du modèle adapté. [Résultats L2.2/L2.3](RAPPORT_L22_L23_AUTOMATISE.md) · [Bilan](RAPPORT_ACTUALISATION_ETAPE_2.md) |
+| 3 — Agentique et MCP | Workflow LangGraph persistant, serveur et client MCP, consultation d’historique et de tickets, brouillon, approbation explicite liée au contenu et contrôle des droits. | Validation locale sur maintenance simulée. Connecteur industriel et fournisseur d’identité externe à raccorder. [Rapport étape 3](RAPPORT_ETAPE_3.md) |
+| 4 — Discord et déploiement | Bot discord.py, huit commandes, association des identités côté serveur, Docker Compose, tests du pont et 150 scénarios simulés. | Connexion Discord réelle et déploiement Compose complet à valider. [Guide Discord](GUIDE_DISCORD.md) · [Rapport étape 4](RAPPORT_ETAPE_4_DISCORD.md) |
+
+### Résultats expérimentaux de l’étape 2
+
+| Configuration | nDCG@5 | MRR@10 |
+|---|---:|---:|
+| RRF lexical/BGE | 0,8562 | 0,8083 |
+| Reranker initial | 0,9446 | 0,9250 |
+| Reranker adapté | 0,9446 | 0,9250 |
+
+Mesures sur 20 exercices extractifs et cinq pages de test. La qualité métier n’est pas certifiée. Le modèle adapté reste en staging et n’est pas activé en production. [Mesures détaillées](staging_l2/experiments/evaluation_grounded_01.json) · [Manifeste d’entraînement](staging_l2/experiments/reranker_auto_01/experiment.json)
+
+### Démonstration
+
+1. Démarrer PostgreSQL/PGVector, Ollama, FastAPI et Streamlit selon les commandes ci-dessous.
+2. Poser « Quel est le débit nominal de la pompe P-200 ? » et vérifier la citation.
+3. Envoyer une photographie dans **Questions**, puis consulter les observations, sources et incertitudes.
+4. Préparer un ticket avec une identité autorisée, examiner le brouillon et choisir approbation ou annulation.
+5. Pour Discord, suivre le [guide d’installation](GUIDE_DISCORD.md). Ne jamais publier les jetons ou fichiers secrets.
+
+L’onglet **Validation étape 2** présente les résultats du dataset et des métriques et permet des essais photo. Les essais lourds sont réservés à une identité responsable.
+
 Le bot Discord, sa configuration et son déploiement sont décrits dans [GUIDE_DISCORD.md](GUIDE_DISCORD.md). Les mesures figurent dans [RAPPORT_ETAPE_4_DISCORD.md](RAPPORT_ETAPE_4_DISCORD.md).
 
 Assistant documentaire de maintenance avec recherche textuelle et multimodale. Le socle utilise PostgreSQL avec pgvector, LlamaIndex, BGE-M3, LangChain, Ollama, FastAPI et Streamlit.
@@ -21,7 +52,7 @@ La feuille de route demande Qdrant. Ce dépôt utilise PGVector. Aucun changemen
 
 ## Prérequis et lancement
 
-Python 3.13, PostgreSQL avec pgvector ou Docker Compose, Ollama et modèles locaux préalablement disponibles sont nécessaires. Les modèles BGE et CLIP sont chargés depuis le cache local. Le LLM par défaut est `llama3.2:3b`; le VLM par défaut est `moondream:1.8b`. Les observations Moondream testées récemment étaient vides : le résultat visuel automatique demeure partiel.
+Python 3.13, PostgreSQL avec pgvector ou Docker Compose, Ollama et modèles locaux préalablement disponibles sont nécessaires. Les modèles BGE et CLIP sont chargés depuis le cache local. Le LLM par défaut est `llama3.2:3b` et le VLM `qwen3-vl:2b-instruct`. Pour ce dernier, le contexte par défaut est de 4096 jetons et le calcul CPU est privilégié avec `num_gpu=0`.
 
 Depuis `D:\projetAG`, avec l’environnement Python préparé, les dépendances de `requirements.txt` et Ollama déjà disponibles. Démarrer la base :
 
