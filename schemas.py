@@ -31,3 +31,16 @@ class StructuredAnswer(BaseModel):
         if self.uncertainty == "faible" and not self.citations:
             raise ValueError("une incertitude faible exige au moins une citation")
         return self
+
+
+class VisualObservation(BaseModel):
+    """Observations visuelles proposées par le VLM, sans diagnostic confirmé."""
+    observations: List[str] = Field(default_factory=list)
+    family: Literal["pompe", "compresseur", "indetermine"] = "indetermine"
+    uncertain: bool = True
+
+
+class PhotoAnswer(StructuredAnswer):
+    """Sépare les observations visuelles des citations documentaires."""
+    visual_observations: List[str] = Field(default_factory=list)
+    visual_family: Literal["pompe", "compresseur", "indetermine"] = "indetermine"

@@ -6,10 +6,13 @@ Garanties (vérifiées par test_workflow.py) :
   et porter l'empreinte du contenu exact qui a été affiché.
 - Le contenu des documents est une donnée : il est ajouté au dossier, jamais exécuté.
 - Le serveur MCP refuse de toute façon un jeton qui ne correspond pas au contenu et à l'utilisateur.
-Le checkpointer est en mémoire : une approbation en attente est perdue au redémarrage du processus.
+Le workflow API utilise un checkpointer SQLite. Les tests peuvent utiliser la mémoire.
 """
 import re
 import uuid
+import os
+import logging
+import threading
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -24,6 +27,7 @@ import maintenance_core as core
 
 EQUIPMENT = {"P-200": "pompe", "C-310": "compresseur"}
 FAULT = re.compile(r"\b[EF]\d{2}\b")
+log = logging.getLogger("maintidoc.workflow")
 
 
 class State(TypedDict, total=False):
@@ -90,7 +94,7 @@ def _continue(next_node):
     return route
 
 
-def build_graph(client_factory=None, retriever=None, drafter=None):
+def build_graph(client_factory=None, retriever=None, drafter=None, checkpointer=None):
     if client_factory is None:
         from mcp_client import MaintenanceClient
         client_factory = MaintenanceClient
@@ -104,30 +108,39 @@ def build_graph(client_factory=None, retriever=None, drafter=None):
         return {"equipment_id": eq, "status": "running"}
 
     def n_history(state):
-        client = client_factory(state["user_id"])
-        h = client.get_equipment_history(state["equipment_id"])
-        if not h["ok"]:
-            return {"status": "error", "error": h["error"], "message": h["message"]}
-        t = client.get_open_tickets(state["equipment_id"])
-        if not t["ok"]:
-            return {"status": "error", "error": t["error"], "message": t["message"]}
-        return {"history": h["interventions"], "open_tickets": t["tickets"], "status": "running"}
+        try:
+            client = client_factory(state["user_id"])
+            h = client.get_equipment_history(state["equipment_id"])
+            if not h["ok"]:
+                return {"status": "error", "error": h["error"], "message": h["message"]}
+            t = client.get_open_tickets(state["equipment_id"])
+            if not t["ok"]:
+                return {"status": "error", "error": t["error"], "message": t["message"]}
+            return {"history": h["interventions"], "open_tickets": t["tickets"], "status": "running"}
+        except Exception as exc:
+            return {"status": "error", "error": "mcp_unavailable",
+                    "message": f"Le service de maintenance est indisponible ({type(exc).__name__})."}
 
     def n_docs(state):
         docs = []
         if retriever is not None:
             try:
-                role = core.USERS.get(state["user_id"], "public")
+                from identity_provider import identity_provider
+                principal = identity_provider().resolve(state["user_id"])
+                role = principal.role if principal else "public"
                 docs = retriever(state["question"], role, EQUIPMENT.get(state["equipment_id"])) or []
-            except Exception:
+            except Exception as exc:
+                log.warning("recherche documentaire du workflow indisponible (%s)", type(exc).__name__)
                 docs = []          # la recherche documentaire est facultative pour le brouillon
         return {"docs": docs, "status": "running"}
 
     def n_draft(state):
         try:
             draft = drafter(state)
-        except Exception as e:
-            return {"status": "error", "error": "draft_failed", "message": f"Brouillon impossible : {e}"}
+        except Exception as exc:
+            log.warning("préparation de brouillon impossible (%s)", type(exc).__name__)
+            return {"status": "error", "error": "draft_failed",
+                    "message": f"Brouillon impossible ({type(exc).__name__})."}
         title, desc = draft.get("title"), draft.get("description")
         bad = core._validate(title, desc)
         if bad:
@@ -155,10 +168,11 @@ def build_graph(client_factory=None, retriever=None, drafter=None):
         if dec.get("approver") != state["user_id"]:
             return {"status": "refused", "error": "approver_mismatch",
                     "message": "L'approbation ne vient pas de l'utilisateur à l'origine de la demande."}
-        if dec.get("content_hash") != state.get("content_hash"):
+        d = state["draft"]
+        current_hash = core.content_hash(d["equipment_id"], d["title"], d["description"])
+        if dec.get("content_hash") != state.get("content_hash") or current_hash != state.get("content_hash"):
             return {"status": "refused", "error": "content_mismatch",
                     "message": "Le contenu approuvé ne correspond pas au brouillon."}
-        d = state["draft"]
         client = client_factory(state["user_id"])
         tok = client.issue_approval_token(d["equipment_id"], d["title"], d["description"])
         if not tok["ok"]:
@@ -180,15 +194,37 @@ def build_graph(client_factory=None, retriever=None, drafter=None):
     g.add_conditional_edges("draft", _continue("approval"))
     g.add_edge("approval", "create")
     g.add_edge("create", END)
-    return g.compile(checkpointer=_Saver())
+    return g.compile(checkpointer=checkpointer or _Saver())
 
 
 # ---------- Interface simple ----------
 class TicketWorkflow:
     """Une instance garde ses dossiers en attente : à conserver pendant toute la session (ex. st.cache_resource)."""
 
-    def __init__(self, client_factory=None, retriever=None, drafter=None):
-        self.graph = build_graph(client_factory, retriever, drafter)
+    def __init__(self, client_factory=None, retriever=None, drafter=None, checkpoint_path=None):
+        self._checkpointer_context = None
+        self._decision_lock = threading.RLock()
+        self.persistent = False
+        checkpointer = None
+        if checkpoint_path:
+            os.makedirs(os.path.dirname(os.path.abspath(checkpoint_path)), exist_ok=True)
+            # LangGraph's SQLite serializer must reject unapproved custom Python types.
+            os.environ["LANGGRAPH_STRICT_MSGPACK"] = "true"
+            try:
+                from langgraph.checkpoint.sqlite import SqliteSaver
+            except ImportError as exc:
+                raise RuntimeError("Le checkpointer SQLite requis est indisponible.") from exc
+            else:
+                self._checkpointer_context = SqliteSaver.from_conn_string(checkpoint_path)
+                checkpointer = self._checkpointer_context.__enter__()
+                checkpointer.setup()
+                self.persistent = True
+        self.graph = build_graph(client_factory, retriever, drafter, checkpointer)
+
+    def close(self):
+        if self._checkpointer_context is not None:
+            self._checkpointer_context.__exit__(None, None, None)
+            self._checkpointer_context = None
 
     @staticmethod
     def _cfg(thread_id):
@@ -201,12 +237,41 @@ class TicketWorkflow:
         return self._view(thread_id)
 
     def decide(self, thread_id, approved, approver, content_hash):
+        # Sérialise les décisions concurrentes dans ce processus API.
+        with self._decision_lock:
+            return self._decide_locked(thread_id, approved, approver, content_hash)
+
+    def _decide_locked(self, thread_id, approved, approver, content_hash):
         cfg = self._cfg(thread_id)
-        if not self.graph.get_state(cfg).next:
+        snap = self.graph.get_state(cfg)
+        values = dict(snap.values or {})
+        if not values:
+            return {"thread_id": thread_id, "paused": False, "status": "not_found",
+                    "error": "request_not_found", "message": "Demande introuvable."}
+        if values.get("user_id") != str(approver):
+            return {"thread_id": thread_id, "paused": False, "status": "refused", "error": "approver_mismatch",
+                    "message": "L'approbation ne vient pas de l'utilisateur à l'origine de la demande."}
+        equipment_id = values.get("equipment_id")
+        if equipment_id:
+            access = core.authorize_equipment(approver, equipment_id)
+            if not access["ok"]:
+                return {"thread_id": thread_id, "paused": False, "status": "refused",
+                        "error": access["error"], "message": access["message"]}
+        if not snap.next:
             return {**self._view(thread_id), "status": "refused", "error": "not_awaiting_approval",
                     "message": "Aucune approbation en attente pour ce dossier."}
         self.graph.invoke(Command(resume={"approved": approved, "approver": approver,
                                           "content_hash": content_hash}), cfg)
+        return self._view(thread_id)
+
+    def view_for_user(self, thread_id, user_id):
+        """Expose l'état uniquement à l'identité propriétaire du dossier."""
+        snap = self.graph.get_state(self._cfg(thread_id))
+        values = dict(snap.values or {})
+        if not values or values.get("user_id") != str(user_id):
+            return None
+        if values.get("equipment_id") and not core.authorize_equipment(user_id, values["equipment_id"])["ok"]:
+            return None
         return self._view(thread_id)
 
     def _view(self, thread_id):

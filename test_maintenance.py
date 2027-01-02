@@ -73,8 +73,8 @@ check("création avec jeton valide", r["ok"] and r["duplicate"] is False and r["
 tid = r["ticket_id"]
 check("un ticket de plus", count_tickets() == n0 + 1)
 r2 = core.create_ticket("alice", "C-310", T, D, token)
-check("rejeu du même jeton : même ticket, doublon signalé",
-      r2["ok"] and r2["duplicate"] and r2["ticket_id"] == tid)
+check("rejeu du même jeton refusé",
+      not r2["ok"] and r2["error"] == "token_reused")
 tok2 = core.issue_approval_token("alice", "C-310", T, D)["approval_token"]
 r3 = core.create_ticket("alice", "C-310", T, D, tok2)
 check("nouvelle approbation, même contenu : pas de doublon", r3["ticket_id"] == tid and r3["duplicate"])

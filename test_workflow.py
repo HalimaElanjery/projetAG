@@ -4,6 +4,8 @@ les 3 derniers passent par MCP (compte une minute)."""
 import os
 import sys
 import tempfile
+import importlib.util
+from unittest.mock import patch
 
 _tmp = tempfile.mkdtemp()
 os.environ["MAINT_DB_PATH"] = os.path.join(_tmp, "wf.db")
@@ -37,6 +39,11 @@ class CoreClient:
 
     def create_ticket(self, eid, title, desc, token):
         return core.create_ticket(self.u, eid, title, desc, token)
+
+
+class FailingCreateClient(CoreClient):
+    def create_ticket(self, eid, title, desc, token):
+        return {"ok": False, "error": "simulated_create_failure", "message": "Échec simulé."}
 
 
 def count_tickets():
@@ -123,6 +130,20 @@ def boom(state):
 b = TicketWorkflow(CoreClient, fake_retriever, drafter=boom).start("alice", Q_P)
 check("panne du rédacteur : erreur propre, aucune pause", b["status"] == "error" and not b["paused"])
 
+with patch.dict("os.environ", {
+    "MAINT_DB_PATH": os.path.join(_tmp, "failed-create.db"),
+    "MAINT_SECRET_FILE": os.path.join(_tmp, "failed-create.secret"),
+}):
+    failed_create = TicketWorkflow(FailingCreateClient, fake_retriever)
+    failed_db_count = count_tickets()
+    failed_draft = failed_create.start("alice", Q_P)
+    failed_result = failed_create.decide(failed_draft["thread_id"], True, "alice",
+                                          failed_draft["content_hash"])
+    check("erreur de création après approbation remontée sans prétendre au succès",
+          failed_result["status"] == "error"
+          and failed_result["error"] == "simulated_create_failure"
+          and count_tickets() == failed_db_count)
+
 # --- Création après approbation, puis doublon ---
 d = wf.decide(tid_c, True, "alice", h_c)
 check("approbation explicite : ticket créé", d["status"] == "created" and d["ticket"]["ok"])
@@ -132,7 +153,37 @@ again = wf.start("alice", Q_C)
 check("même demande ensuite : ticket ouvert identique détecté, pas de pause",
       again["status"] == "duplicate_open" and not again["paused"] and count_tickets() == n0 + 1)
 
+# --- Checkpointer SQLite durable lorsque la dépendance est disponible ---
+try:
+    sqlite_checkpoint_available = importlib.util.find_spec("langgraph.checkpoint.sqlite") is not None
+except ModuleNotFoundError:
+    sqlite_checkpoint_available = False
+
+if sqlite_checkpoint_available:
+    checkpoint_path = os.path.join(_tmp, "approval-checkpoints.sqlite")
+    persistent = TicketWorkflow(client_factory=CoreClient, retriever=fake_retriever,
+                                drafter=lambda s: {"title": "Essai persistance P-200", "description": "Contrôle fictif."},
+                                checkpoint_path=checkpoint_path)
+    pending = persistent.start("alice", Q_P)
+    count_before_restart = count_tickets()
+    persistent.close()
+    resumed = TicketWorkflow(client_factory=CoreClient, retriever=fake_retriever,
+                             checkpoint_path=checkpoint_path)
+    restored = resumed.view_for_user(pending["thread_id"], "alice")
+    check("dossier persistant inaccessible à un autre utilisateur",
+          resumed.view_for_user(pending["thread_id"], "bob") is None)
+    check("interruption d'approbation persistée après recréation du workflow",
+          restored is not None and restored["paused"]
+          and restored["content_hash"] == pending["content_hash"])
+    resumed_result = resumed.decide(pending["thread_id"], True, "alice", pending["content_hash"])
+    check("workflow repris après redémarrage : création unique après approbation",
+          resumed_result["status"] == "created" and count_tickets() == count_before_restart + 1)
+    resumed.close()
+else:
+    print("SKIP  persistance SQLite LangGraph : dépendance non installée; reprise RAM seulement")
+
 # --- Bout en bout par MCP ---
+
 e2e = TicketWorkflow(retriever=fake_retriever)
 r = e2e.start("alice", Q_P)
 check("MCP : pause d'approbation", r["paused"] and r["draft"]["equipment_id"] == "P-200")

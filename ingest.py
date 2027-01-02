@@ -5,7 +5,7 @@ PyMuPDF sert à extraire les tableaux et les images.
 Chaque passage reçoit les métadonnées : type, page, source, access, version, family.
 
 Usage : python ingest.py "data/fichier.pdf" --access technicien --version 2.0 --family pompe
-Variable d'environnement : VLM_MODEL (défaut qwen2.5vl:3b), modèle qui décrit les figures.
+Variable d'environnement : VLM_MODEL (défaut moondream:1.8b), modèle qui décrit les figures.
 """
 import argparse
 import os
@@ -13,18 +13,21 @@ import json
 import hashlib
 import pymupdf as fitz
 import psycopg2
-import ollama
 from PIL import Image
-from llama_index.core import Document
 from llama_index.core.schema import TextNode
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.readers.file import PyMuPDFReader
 from common import DB, text_embed, text_store, clip_store, get_clip
+from multimodal_search import validate_vector
 from roles import ROLES
+from document_text import page_text, page_nodes
+from pdf_figures import extract_figures, figure_id
+from contextlib import closing
+from vlm_config import VLM_MODEL
 
-VLM_MODEL = os.getenv("VLM_MODEL", "qwen2.5vl:3b")
 CACHE = "data/descriptions.json"
-PROMPT_VLM = "Décris précisément cette figure (type, éléments, légendes, rôle)."
+PROMPT_VLM = ("Décris en français les éléments visibles de cette figure. "
+              "Recopie uniquement les légendes lisibles. Signale les éléments incertains.")
 
 
 def _hash(path):
@@ -48,45 +51,58 @@ def _save_cache(cache):
 
 def describe_image(path, cache):
     """Décrit une figure avec le VLM (résultat mis en cache)."""
-    key = _hash(path)
+    from photo_analysis import _image_bytes, _ollama_client
+    from vlm_config import generation_options
+    key = VLM_MODEL + ":" + _hash(path)
     if key in cache:
         print(f"(cache) {path}")
         return cache[key]
     try:
-        r = ollama.chat(model=VLM_MODEL, messages=[{
-            "role": "user", "content": PROMPT_VLM, "images": [path]}])
-        cache[key] = r["message"]["content"]
+        with Image.open(path) as image:
+            data = _image_bytes(image)
+        r = _ollama_client().chat(model=VLM_MODEL, options=generation_options(), messages=[{
+            "role": "user", "content": PROMPT_VLM, "images": [data]}])
+        content = r["message"]["content"]
+        if not isinstance(content, str) or not content.strip() or getattr(r, "done_reason", None) == "length":
+            raise ValueError("Description vide ou tronquée")
+        cache[key] = content.strip()
         _save_cache(cache)
         return cache[key]
     except Exception as e:
-        print(f"VLM indisponible ({VLM_MODEL}) : {e}")
-        return "Figure sans description (modèle de vision indisponible)."
+        print(f"VLM indisponible ({VLM_MODEL}, {type(e).__name__}).")
+        return ""
 
 
-def delete_existing(src):
-    """Supprime les anciens passages du même document (même nom de fichier)."""
-    conn = psycopg2.connect(**DB)
-    conn.autocommit = True
-    for table in ("data_text_chunks", "data_images_clip"):
-        try:
-            with conn.cursor() as cur:
-                cur.execute(f"DELETE FROM {table} WHERE metadata_->>'source' = %s", (src,))
-        except psycopg2.errors.UndefinedTable:
-            pass  # première ingestion : la table n'existe pas encore
-    conn.close()
+def document_exists(src, version):
+    """Détecte une version déjà indexée sans modifier les données."""
+    with closing(psycopg2.connect(**DB)) as conn:
+        conn.set_session(readonly=True)
+        with conn.cursor() as cur:
+            for table in ("data_text_chunks", "data_images_clip"):
+                cur.execute("SELECT to_regclass(%s)", (table,))
+                if cur.fetchone()[0] is None:
+                    continue
+                cur.execute(f"SELECT EXISTS (SELECT 1 FROM {table} "
+                            "WHERE metadata_->>'source' = %s "
+                            "AND COALESCE(metadata_->>'version', %s) = %s)",
+                            (src, "1.0", str(version)))
+                if cur.fetchone()[0]:
+                    return True
+    return False
 
 
 def ingest(pdf_path, access="public", version="1.0", family="general"):
     if access not in ROLES:
         raise ValueError(f"Niveau d'accès inconnu : {access} (attendu : {list(ROLES)})")
-    psycopg2.connect(**DB).close()   # échoue tout de suite si la base est éteinte
-    print("Connexion à la base OK")
-
-    os.makedirs("data/images", exist_ok=True)
+    src = os.path.basename(pdf_path)
+    if document_exists(src, version):
+        print("Document et version déjà indexés : ingestion ignorée.")
+        return False
+    image_key = hashlib.sha256(f"{src}\0{version}\0{_hash(pdf_path)}".encode()).hexdigest()[:20]
+    image_dir = os.path.join("data", "images", image_key)
+    os.makedirs(image_dir, exist_ok=True)
     cache = _load_cache()
     doc = fitz.open(pdf_path)
-    src = os.path.basename(pdf_path)
-    stem = os.path.splitext(src)[0]
     base = {"source": src, "access": access, "version": version, "family": family}
     splitter = SentenceSplitter(chunk_size=512, chunk_overlap=64)
     text_nodes, img_nodes = [], []
@@ -98,10 +114,13 @@ def ingest(pdf_path, access="public", version="1.0", family="general"):
 
     for pno, page in enumerate(doc, start=1):
         # TEXTE
-        txt = page_texts[pno - 1] if pno - 1 < len(page_texts) else page.get_text()
+        raw = page_texts[pno - 1] if pno - 1 < len(page_texts) else None
+        txt, extraction = page_text(page, raw)
+        if extraction == "ocr_unavailable":
+            print(f"Page {pno} : OCR indisponible, texte non extrait.")
         if txt.strip():
-            d = Document(text=txt, metadata={"type": "text", "page": pno, **base})
-            text_nodes.extend(splitter.get_nodes_from_documents([d]))
+            text_nodes.extend(page_nodes(txt, {"type": "text", "page": pno,
+                                               "extraction": extraction, **base}, splitter))
 
         # TABLEAUX : convertis en markdown (tolérant aux erreurs mémoire)
         try:
@@ -115,34 +134,26 @@ def ingest(pdf_path, access="public", version="1.0", family="general"):
                 text=f"Tableau (page {pno}):\n{tab.to_markdown()}",
                 metadata={"type": "table", "page": pno, **base}))
 
-        # IMAGES raster intégrées (icônes < 100 px ignorées)
-        paths = []
-        for j, img in enumerate(page.get_images(full=True)):
-            data = doc.extract_image(img[0])
-            if data["width"] < 100 or data["height"] < 100:
-                continue
-            p = f"data/images/{stem}_p{pno}_{j}.{data['ext']}"
+        for j, asset in enumerate(extract_figures(doc, page, txt)):
+            filename = (f"page{pno}.png" if asset.kind == "page_render"
+                        else f"p{pno}_{j}.{asset.extension}")
+            p = os.path.join(image_dir, filename)
             with open(p, "wb") as f:
-                f.write(data["image"])
-            paths.append(p)
-
-        # Figures vectorielles : rendu de la page entière
-        if not paths and "Figure" in txt:
-            p = f"data/images/{stem}_page{pno}.png"
-            page.get_pixmap(dpi=130).save(p)
-            paths.append(p)
-
-        for p in paths:
+                f.write(asset.data)
             print(f"Description de {p} ...")
             desc = describe_image(p, cache)
-            meta = {"type": "image", "page": pno, "path": p, **base}
-            text_nodes.append(TextNode(text=f"Figure (page {pno}): {desc}", metadata=meta))
-            vec = get_clip().encode(Image.open(p)).tolist()
-            img_nodes.append(TextNode(text=desc, embedding=vec, metadata=dict(meta)))
+            meta = {"type": "image", "page": pno, "path": p, "figure_kind": asset.kind,
+                    "figure_id": figure_id(src, version, pno, asset.data),
+                    "page_caption": asset.page_caption, **base}
+            text_nodes.append(TextNode(text=f"Figure (page {pno}): {desc or asset.page_caption or 'Sans description visuelle vérifiée.'}", metadata=meta))
+            with Image.open(p) as image, image.convert("RGB") as rgb:
+                vec = validate_vector(get_clip().encode(rgb, normalize_embeddings=True)).tolist()
+            img_nodes.append(TextNode(text=desc or asset.page_caption, embedding=vec, metadata=dict(meta)))
 
     if not text_nodes:
         print("Aucun contenu extrait : insertion annulée.")
-        return
+        doc.close()
+        return False
     if not any(n.metadata.get("type") == "table" for n in text_nodes):
         print("Avertissement : aucun tableau détecté dans ce document.")
 
@@ -152,11 +163,12 @@ def ingest(pdf_path, access="public", version="1.0", family="general"):
         if i % 10 == 0 or i == total:
             print(f"Embeddings {i}/{total}")
 
-    delete_existing(src)
     text_store.add(text_nodes)
     if img_nodes:
         clip_store.add(img_nodes)
     print(f"{len(text_nodes)} noeuds (accès {access}, v{version}), {len(img_nodes)} images CLIP")
+    doc.close()
+    return True
 
 
 if __name__ == "__main__":

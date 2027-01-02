@@ -20,6 +20,7 @@ import sqlite3
 import time
 
 from roles import ROLES
+from identity_provider import identity_provider
 
 # Registre d'identités de démonstration. L'étape 4 associera les comptes Telegram/Discord à ces identités.
 USERS = {"visiteur": "public", "alice": "technicien", "bob": "responsable"}
@@ -55,9 +56,14 @@ CREATE TABLE IF NOT EXISTS tickets (
     id INTEGER PRIMARY KEY AUTOINCREMENT, equipment_id TEXT NOT NULL, title TEXT NOT NULL,
     description TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', created_by TEXT NOT NULL,
     created_at TEXT NOT NULL, idem_key TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS consumed_approval_tokens (
+    token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, content_hash TEXT NOT NULL,
+    consumed_at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS audit (
     id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL NOT NULL, user_id TEXT NOT NULL,
     action TEXT NOT NULL, equipment_id TEXT, outcome TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS external_operations (
+    idem_key TEXT PRIMARY KEY, result TEXT);
 """
 
 
@@ -102,7 +108,7 @@ def _err(code, message):
 
 
 def _uid(user_id):
-    return str(user_id or "")[:64]
+    return user_id if isinstance(user_id, str) and len(user_id) <= 64 else ""
 
 
 def _audit(conn, uid, action, equipment_id, outcome):
@@ -119,17 +125,25 @@ def _guard(conn, uid, action, equipment_id=None, min_role="technicien"):
     if recent >= limit:
         _audit(conn, uid, action, equipment_id, "rate_limited")
         return _err("rate_limited", "Trop d'appels : réessayez dans une minute.")
-    role = USERS.get(uid)
-    if role is None:
+    principal = identity_provider().resolve(uid)
+    role = principal.role if principal else None
+    if role is None or role not in ROLES:
         _audit(conn, uid, action, equipment_id, "unauthorized")
         return _err("unauthorized", "Utilisateur inconnu.")
-    if ROLES[role] < ROLES[min_role]:
+    permission = ("maintenance:approve" if action == "issue_approval_token" else
+                  "maintenance:create" if action == "create_ticket" else "maintenance:read")
+    if ROLES[role] < ROLES[min_role] or permission not in principal.permissions:
         _audit(conn, uid, action, equipment_id, "forbidden")
         return _err("forbidden", f"Le rôle « {role} » n'a pas accès à cette action.")
-    if equipment_id is not None and conn.execute(
-            "SELECT 1 FROM equipment WHERE id=?", (str(equipment_id),)).fetchone() is None:
-        _audit(conn, uid, action, equipment_id, "unknown_equipment")
-        return _err("unknown_equipment", "Équipement inconnu.")
+    if equipment_id is not None:
+        equipment_id = str(equipment_id)
+        if (os.getenv("MAINT_BACKEND", "simulated") == "simulated" and
+                conn.execute("SELECT 1 FROM equipment WHERE id=?", (equipment_id,)).fetchone() is None):
+            _audit(conn, uid, action, equipment_id, "unknown_equipment")
+            return _err("unknown_equipment", "Équipement inconnu.")
+        if equipment_id not in principal.equipment_ids:
+            _audit(conn, uid, action, equipment_id, "equipment_forbidden")
+            return _err("equipment_forbidden", "Cet utilisateur n'est pas autorisé pour cet équipement.")
     return None
 
 
@@ -139,6 +153,16 @@ def _validate(title, description):
     if not isinstance(description, str) or not description.strip() or len(description) > MAX_DESC:
         return _err("invalid_input", f"Description obligatoire, {MAX_DESC} caractères au plus.")
     return None
+
+
+def authorize_equipment(user_id, equipment_id):
+    """Vérifie les droits courants avant de rendre un dossier de maintenance."""
+    conn = _connect()
+    try:
+        error = _guard(conn, _uid(user_id), "view_request", equipment_id)
+        return error or _ok()
+    finally:
+        conn.close()
 
 
 def content_hash(equipment_id, title, description):
@@ -248,24 +272,98 @@ def create_ticket(user_id, equipment_id, title, description, approval_token):
             _audit(conn, uid, "create_ticket", equipment_id, problem[0])
             return _err(*problem)
 
-        key = hashlib.sha256(f"{uid}|{content_hash(equipment_id, title, description)}".encode()).hexdigest()
-        row = conn.execute("SELECT id FROM tickets WHERE idem_key=?", (key,)).fetchone()
-        duplicate = row is not None
-        if duplicate:
-            ticket_id = row["id"]
-        else:
+        draft_hash = content_hash(equipment_id, title, description)
+        key = hashlib.sha256(f"{uid}|{draft_hash}".encode()).hexdigest()
+        token_hash = hashlib.sha256(approval_token.encode("utf-8")).hexdigest()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
             try:
-                with conn:
-                    cur = conn.execute(
-                        "INSERT INTO tickets (equipment_id,title,description,created_by,created_at,idem_key) "
-                        "VALUES (?,?,?,?,?,?)",
-                        (equipment_id, title, description, uid, time.strftime("%Y-%m-%d %H:%M:%S"), key))
+                conn.execute(
+                    "INSERT INTO consumed_approval_tokens (token_hash,user_id,content_hash,consumed_at) "
+                    "VALUES (?,?,?,?)", (token_hash, uid, draft_hash, time.time()))
+            except sqlite3.IntegrityError:
+                conn.rollback()
+                _audit(conn, uid, "create_ticket", equipment_id, "token_reused")
+                return _err("token_reused", "Ce jeton d'approbation a déjà été utilisé.")
+
+            row = conn.execute("SELECT id FROM tickets WHERE idem_key=?", (key,)).fetchone()
+            duplicate = row is not None
+            if duplicate:
+                ticket_id = row["id"]
+            else:
+                cur = conn.execute(
+                    "INSERT INTO tickets (equipment_id,title,description,created_by,created_at,idem_key) "
+                    "VALUES (?,?,?,?,?,?)",
+                    (equipment_id, title, description, uid, time.strftime("%Y-%m-%d %H:%M:%S"), key))
                 ticket_id = cur.lastrowid
-            except sqlite3.IntegrityError:      # création concurrente du même ticket
-                ticket_id = conn.execute("SELECT id FROM tickets WHERE idem_key=?", (key,)).fetchone()["id"]
-                duplicate = True
-        _audit(conn, uid, "create_ticket", equipment_id, "duplicate" if duplicate else "ok")
+            conn.execute("INSERT INTO audit (ts,user_id,action,equipment_id,outcome) VALUES (?,?,?,?,?)",
+                         (time.time(), uid, "create_ticket", equipment_id,
+                          "duplicate" if duplicate else "ok"))
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
         return _ok(ticket_id=ticket_id, equipment_id=equipment_id, title=title, status="open",
                    created_by=uid, duplicate=duplicate)
+    finally:
+        conn.close()
+
+
+def authorize_external_read(user_id, equipment_id, action):
+    """Contrôle commun avant un appel à un connecteur industriel."""
+    if action not in ("get_equipment_history", "get_open_tickets"):
+        return _err("invalid_input", "Action invalide.")
+    conn = _connect()
+    try:
+        err = _guard(conn, _uid(user_id), action, equipment_id)
+        return err or _ok()
+    finally:
+        conn.close()
+
+
+def reserve_external_ticket(user_id, equipment_id, title, description, token):
+    """Consomme l'approbation avant l'appel externe et réserve une clé stable."""
+    uid = _uid(user_id)
+    conn = _connect()
+    try:
+        err = _guard(conn, uid, "create_ticket", equipment_id) or _validate(title, description)
+        if err:
+            return err
+        problem = _verify_token(token, uid, equipment_id, title, description)
+        if problem:
+            _audit(conn, uid, "create_ticket", equipment_id, problem[0])
+            return _err(*problem)
+        digest = content_hash(equipment_id, title, description)
+        key = hashlib.sha256(f"{uid}|{digest}".encode()).hexdigest()
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("INSERT INTO consumed_approval_tokens VALUES (?,?,?,?)",
+                         (token_hash, uid, digest, time.time()))
+            conn.execute("INSERT OR IGNORE INTO external_operations (idem_key) VALUES (?)", (key,))
+            row = conn.execute("SELECT result FROM external_operations WHERE idem_key=?", (key,)).fetchone()
+            conn.commit()
+        except sqlite3.IntegrityError:
+            conn.rollback()
+            _audit(conn, uid, "create_ticket", equipment_id, "token_reused")
+            return _err("token_reused", "Ce jeton d'approbation a déjà été utilisé.")
+        except Exception:
+            conn.rollback()
+            raise
+        return _ok(idempotency_key=key, result=json.loads(row["result"]) if row["result"] else None)
+    finally:
+        conn.close()
+
+
+def record_external_ticket(user_id, equipment_id, key, result=None):
+    conn = _connect()
+    try:
+        with conn:
+            if result is not None:
+                conn.execute("UPDATE external_operations SET result=? WHERE idem_key=? AND result IS NULL",
+                             (json.dumps(result), key))
+            conn.execute("INSERT INTO audit (ts,user_id,action,equipment_id,outcome) VALUES (?,?,?,?,?)",
+                         (time.time(), _uid(user_id), "external_create_ticket", equipment_id,
+                          "ok" if result is not None else "unavailable"))
     finally:
         conn.close()

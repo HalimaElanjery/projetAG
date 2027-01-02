@@ -58,7 +58,8 @@ for qq in pertinentes:
     print(f"  score {best(p):.3f}  pertinente : {qq}")
     check(f"incertitude non élevée : {qq}", compute_uncertainty(p) != "elevee")
 p = _search_text_scored(hors_sujet, "technicien")
-print(f"  score {best(p):.3f}  hors sujet  : {hors_sujet}")
+score = best(p)
+print(f"  score {format(score, '.3f') if score is not None else 'absent'}  hors sujet  : {hors_sujet}")
 check("hors sujet : incertitude élevée", compute_uncertainty(p) == "elevee")
 
 # --- Équipement ambigu ---
