@@ -1,0 +1,16 @@
+{
+  "status": "experimental_trained",
+  "pairs": 44,
+  "positives": 7,
+  "negatives": 37,
+  "epochs": 1,
+  "seed": 42,
+  "device": "cpu",
+  "method": "classifier_head_only",
+  "trainable_parameters": 148225,
+  "weighted_train_loss": 0.0013279134436743334,
+  "dataset_sha256": "a5dce58162b956c51a5682476ea0056a752c8f84b1a950fb8fc04236c70477f3",
+  "independent_evaluation": false,
+  "production_activated": false,
+  "limit": "Pseudo-labels automatiques et corpus réduit ; aucune preuve de généralisation."
+}

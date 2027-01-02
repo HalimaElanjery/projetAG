@@ -1,0 +1,12 @@
+{
+  "count": 800,
+  "documents": 9,
+  "splits": {
+    "validation": 37,
+    "test": 40,
+    "train": 723
+  },
+  "human_validated": 0,
+  "type": "extractive_synthetic",
+  "limit": "Présence exacte de la réponse vérifiée par construction ; pertinence métier non validée."
+}

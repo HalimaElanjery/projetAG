@@ -1,0 +1,507 @@
+{
+  "n": 20,
+  "pages": 5,
+  "summary": {
+    "rrf": {
+      "ndcg5": 0.8561606311644849,
+      "mrr10": 0.8083333333333333
+    },
+    "initial": {
+      "ndcg5": 0.9446394630357187,
+      "mrr10": 0.925
+    },
+    "adapte": {
+      "ndcg5": 0.9446394630357187,
+      "mrr10": 0.925
+    }
+  },
+  "rows": [
+    {
+      "id": "70473b81066b1d58bcc1",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "0ff75a696775cbed0ea1",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "71c932514d8c13d93810",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.5,
+          "mrr10": 0.3333333333333333
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "c9d3f696934bdb084bc6",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "33f382080d71038791e7",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "70aaa324fbc2b86b0a0b",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "035105049d33b258165c",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.5,
+          "mrr10": 0.3333333333333333
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "7866302a270185c579fc",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "3e1364096279229211ad",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "cd18097c32f32579cb25",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "e323c2ec7809c76e9087",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.43067655807339306,
+          "mrr10": 0.25
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        }
+      }
+    },
+    {
+      "id": "181bcc438c1715789fa9",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "20acf93c6b9977e6b95f",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "65ea5f90db17c3cd12ab",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "ea07da8abf060dbfd536",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.43067655807339306,
+          "mrr10": 0.25
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        }
+      }
+    },
+    {
+      "id": "d22228897a0144ea73eb",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "c4ca8813e8b737b0c5a6",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        }
+      }
+    },
+    {
+      "id": "0c378405b2801c1dfe29",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "a730120e08008e4e9c06",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 0.6309297535714575,
+          "mrr10": 0.5
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    },
+    {
+      "id": "a551fd4dd2715504b089",
+      "metrics": {
+        "rrf": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "initial": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        },
+        "adapte": {
+          "precision5": 0.2,
+          "recall5": 1.0,
+          "ndcg5": 1.0,
+          "mrr10": 1.0
+        }
+      }
+    }
+  ],
+  "timings": {
+    "bge": {
+      "seconds": 59.117,
+      "rss_before_bytes": 54951936,
+      "rss_after_bytes": 56782848,
+      "rss_peak_sampled_bytes": 1793204224,
+      "scope": "processus et descendants, échantillonnage 250 ms",
+      "ollama_server_memory": "non mesurée"
+    },
+    "initial": {
+      "seconds": 44.821,
+      "rss_before_bytes": 56168448,
+      "rss_after_bytes": 56176640,
+      "rss_peak_sampled_bytes": 1367887872,
+      "scope": "processus et descendants, échantillonnage 250 ms",
+      "ollama_server_memory": "non mesurée"
+    },
+    "adapte": {
+      "seconds": 51.193,
+      "rss_before_bytes": 56176640,
+      "rss_after_bytes": 56156160,
+      "rss_peak_sampled_bytes": 1368526848,
+      "scope": "processus et descendants, échantillonnage 250 ms",
+      "ollama_server_memory": "non mesurée"
+    }
+  },
+  "limit": "Exercices extractifs automatiques, une seule page cible ; recherche lexicale et BGE, sans CLIP. Pas une validation métier."
+}
